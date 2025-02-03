@@ -6,7 +6,7 @@ Daniel - novice
 Python
 Alex - novice 
 Matthew - novice
-Daniel - competent 
+Daniel - novice / competent 
 
 C
 Alex - novice
