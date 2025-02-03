@@ -1,0 +1,29 @@
+C++ 
+Alex - competent
+Matthew - competent
+Daniel - novice
+
+Python
+Alex - novice 
+Matthew - novice
+Daniel - competent 
+
+C
+Alex - novice
+Matthew - novice
+Daniel - novice / competent
+
+Java
+Alex - novice
+Matthew - novice / competent
+Daniel - novice
+
+Javascript
+Alex - novice
+Matthew - novice
+Daniel - novice
+
+SQL
+Alex - competent
+Matthew - novice
+Daniel - novice
