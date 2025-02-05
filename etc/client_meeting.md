@@ -64,30 +64,32 @@ Wants a list of highest profitable stocks
 #### **5. Is there a similar product on the market?**
 **Client’s Response:**
 (Example: "Yes, but they are either too complex or too expensive.")
-
+Yes but they are not to my standards, too complex, dont have the features I want
 **Clarification & Notes:**
 - Competitor analysis needed.
 - Find a way to differentiate: **Simpler UI? Free version? Customizable?**
-
+Needs tutorial on how to trade, tooltips on functions and features, simple and intuitive UI
 ---
 
 #### **6. Are there any existing products or technologies that will need to be integrated?**
 **Client’s Response:**
 (Example: "It would be nice if it worked with Roll20 or D&D Beyond.")
-
+I would like AI involved
 **Clarification & Notes:**
 - Check for **APIs** for possible integrations.
 - Consider a **manual import/export** feature if full integration isn’t feasible.
-
+No preference for AI
+Cost of AI, wants the most cost to reward ratio AI
 ---
 
 #### **7. What does success look like for this project?**
 **Client’s Response:**
 (Example: "If my players can see whose turn it is without me saying anything, that’s a win.")
-
+I double my money
 **Clarification & Notes:**
 - Focus on **visual clarity and notifications**.
-
+Expected Timeframe - within 2 months
+Be more knowledgeable about trading, make informed decisions
 ---
 
 #### **8. What risks are associated with a malicious user?**
