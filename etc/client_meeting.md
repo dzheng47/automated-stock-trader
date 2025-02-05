@@ -1,19 +1,19 @@
 ## Client Meeting Notes
 
-**Project Name:** [Your Project Name]
-**Date:** [MM/DD/YYYY]
-**Client Name:** [Client’s Name]
-**Interviewed By:** [Your Name(s)]
+**Project Name:** [The Stock Trader(Temp)]
+**Date:** [02/05/2025]
+**Client Name:** [Matt]
+**Interviewed By:** [Alex, Daniel]
 
 ---
 
 ### **Client Overview**
 - **Brief description of the client and their background:**
   (Example: Kevin is a Dungeon Master who wants a tool to help manage his D&D campaigns.)
-
+New investor looking to break into the stock market
 - **Client’s main goal for the software:**
   (Example: The tool should help track player turns, roll dice automatically, and send notifications.)
-
+Maximize profit off the stock market through day-trading or long-term trades
 ---
 
 ### **Interview Questions & Responses**
