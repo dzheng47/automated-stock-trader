@@ -1,14 +1,41 @@
 How will you use this application?
+-Auto buy sell stocks using an alogrithm to determine the best time. Potentially add features such as stock predictions and new gathering, or implementation of AI.
+
 Where would the user be located physically when using this application?
+-no specific location, just need to use their device with an internet connection.
+
 Where would the results be visible?
+-In their brokerage account with hopefully net positive results.
+
 When will this application be used?
+-when a user wants to invest and get more involved in the stock market.
+
 When can the application fail?
+-when the stock market is failing
+
 Who is my user?
+-anyone who wants to invest with the aid of an application
+
 Who will deliver the inputs for the application?
+-the internet, news sources, and the developers
+
 Who will receive the outputs of the application?
+-the user
+
 What do I know about this application?
+-We have basic knowledge of how the stock market works
+
 What does this application need to do?
+-live access to stock market, access to the users bank account
+
 What are the components of this application?
+-
+
 What needs to happen next?
+-
+
 What must happen before the next step?
+-
+
 What needs to be tracked?
+-
