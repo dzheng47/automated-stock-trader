@@ -20,41 +20,45 @@ Maximize profit off the stock market through day-trading or long-term trades
 
 #### **1. What are the costs vs. budget?**
 **Client’s Response:**
-(Example: "I don’t want to spend much, ideally free, but I’d consider paying a one-time fee.")
-- A paid monthly fee
+(Example: "I don’t want to spend much, ideally free, but I’d consider paying a one-time fee.")\
+A paid monthly fee\
 **Clarification & Notes:**
-(Example: The client is looking for a free tool but may accept optional paid features.)
-- Monthly subscription of 20 USD
+(Example: The client is looking for a free tool but may accept optional paid features.)\
+Monthly subscription of 20 USD
 ---
 
 #### **2. What is the timeframe for this project?**
 **Client’s Response:**
-(Example: "I need this ready before my next campaign starts in three months.")
-- Project needs to be done before I graduate
+(Example: "I need this ready before my next campaign starts in three months.")\
+Project needs to be done before I graduate\
 **Clarification & Notes:**
-(Example: A strict deadline, must focus on core features first.)
-- Graduates in beginning of May
-- Wants this done around first week of May
+(Example: A strict deadline, must focus on core features first.)\
+Graduates in beginning of May\
+Wants this done around first week of May
 ---
 
 #### **3. What problem are you trying to solve?**
 **Client’s Response:**
-(Example: "Managing initiative order and tracking actions is too slow.")
-- Not knowing much on stock market, not making money as a new investor due to poor decisions
+(Example: "Managing initiative order and tracking actions is too slow.")\
+Not knowing much on stock market, not making money as a new investor due to poor decisions\
 **Clarification & Notes:**
-- The real problem is **speed and efficiency** during gameplay, not just "initiative tracking."
-- Consider features like **automation** and **UI improvements** to streamline this.
-- Combination of short-term and long-term trades make the highest profits, our app will do that
+The real problem is **speed and efficiency** during gameplay, not just "initiative tracking."
+Consider features like **automation** and **UI improvements** to streamline this.\
+Combination of short-term and long-term trades make the highest profits, our app will do that
 ---
 
 #### **4. What is the most important feature?**
 **Client’s Response:**
-(Example: "Initiative tracking needs to be easy and automatic.")
-
+(Example: "Initiative tracking needs to be easy and automatic.")\
+It needs to be simple
 **Clarification & Notes:**
 - This feature should be the **core focus** of the software.
-- Other features (e.g., dice rolling) are secondary.
-
+- Other features (e.g., dice rolling) are secondary.\
+Needs to be informative\
+Needs general metrics like current funds in account\
+Wants recommendations for stocks and explanations on why its recommending the stock\
+Wants current news on a stock\
+Wants a list of highest profitable stocks
 ---
 
 #### **5. Is there a similar product on the market?**
