@@ -103,26 +103,28 @@ Consider features like **automation** and **UI improvements** to streamline this
 
 #### **8. What risks are associated with a malicious user?**
 **Client’s Response:**
-Don't want information stolen
+> - Don't want information stolen
+
 **Clarification & Notes:**
-- have server-side validation for user's and accounts
-- stock information, account balance, research kept private
+>- have server-side validation for user's and accounts
+>- stock information, account balance, research kept private
 ---
 
 #### **9. What is the expected lifetime of this software?**
 **Client’s Response:**
--Want it to last forever
+> - Want it to last forever
 
 **Clarification & Notes:**
 - Future **maintenance and updates** should be considered.
--no clarifications needed
+> - no clarifications needed
 
 #### **10. What additional features would you like?**
 **Client’s Response:**
--sharing info with friends
+> - sharing info with friends
+
 **Clarification & Notes:**
 - Nice-to-have, but **not essential** for version 1.
-some sort of tweeting system or forum, some sort of platform to share accomplishments
+> - some sort of tweeting system or forum, some sort of platform to share accomplishments
 ---
 
 ## **Key Takeaways & Next Steps**
@@ -139,5 +141,5 @@ some sort of tweeting system or forum, some sort of platform to share accomplish
 ---
 
 ### **Signatures**
-(Client) **[Client’s Name]** – *Reviewed & Approved*
-(Developer) **[Your Name]** – *Re
+(Client) **[Client’s Name]** – *Reviewed & Approved*  
+(Developer) **[Your Name]** – *Reviewed & Approved*
