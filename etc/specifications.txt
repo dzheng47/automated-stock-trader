@@ -1,5 +1,5 @@
 How will you use this application?
--Auto buy sell stocks using an alogrithm to determine the best time. Potentially add features such as stock predictions and new gathering, or implementation of AI.
+-Auto buy sell stocks using an alogrithm to determine the best time. Potentially add features such as stock predictions and news gathering, or implementation of AI.
 
 Where would the user be located physically when using this application?
 -no specific location, just need to use their device with an internet connection.
@@ -11,7 +11,7 @@ When will this application be used?
 -when a user wants to invest and get more involved in the stock market.
 
 When can the application fail?
--when the stock market is failing
+-when the stock market is failing, or incorrectly gathers information about a stock
 
 Who is my user?
 -anyone who wants to invest with the aid of an application
