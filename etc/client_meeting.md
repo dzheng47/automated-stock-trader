@@ -103,29 +103,26 @@ Consider features like **automation** and **UI improvements** to streamline this
 
 #### **8. What risks are associated with a malicious user?**
 **Client’s Response:**
-(Example: "Not much, unless players try to cheat dice rolls.")
-
+Don't want information stolen
 **Clarification & Notes:**
-- Consider **server-side dice validation** to prevent cheating.
-
+- have server-side validation for user's and accounts
+- stock information, account balance, research kept private
 ---
 
 #### **9. What is the expected lifetime of this software?**
 **Client’s Response:**
-(Example: "I want to use it for many campaigns, so it should last for years.")
+-Want it to last forever
 
 **Clarification & Notes:**
 - Future **maintenance and updates** should be considered.
-
----
+-no clarifications needed
 
 #### **10. What additional features would you like?**
 **Client’s Response:**
-(Example: "A way to send private messages to players would be cool.")
-
+-sharing info with friends
 **Clarification & Notes:**
 - Nice-to-have, but **not essential** for version 1.
-
+some sort of tweeting system or forum, some sort of platform to share accomplishments
 ---
 
 ## **Key Takeaways & Next Steps**
