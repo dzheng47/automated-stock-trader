@@ -19,7 +19,7 @@ A list of features, function or non-functional, you would like to add in the fut
   >>
   
 ## SRS
-[document](url to google doc)](https://docs.google.com/document/d/1qOtFqESJvwqKg-DhU-7nrolY_PHR2dsAs9u3eJ60XCY/edit?tab=t.0)
+[Document](https://docs.google.com/document/d/1qOtFqESJvwqKg-DhU-7nrolY_PHR2dsAs9u3eJ60XCY/edit?tab=t.0)
   
 ### Prerequisites
 * [Docker](https://www.docker.com/)
