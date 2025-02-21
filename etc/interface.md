@@ -3,14 +3,32 @@ class User:
         self.name = name
         self.email = email
 
-    def save_to_database(self):
-        """Saves user information to the database (simulated with a print statement)."""
-        print(f"Saving {self.name} to the database...")
+class DB:
+    def __init__(self, list):
+        self.list = list 
 
-    def format_report(self):
-        """Formats the user data as a report."""
-        return f"User Report:\nName: {self.name}\nEmail: {self.email}"
+    def add_user(self):
 
-    def send_email(self, message: str):
-        """Simulates sending an email to the user."""
-        print(f"Sending email to {self.email}:\n{message}")
+    def remove_user(self):
+
+    def get_user(self):
+
+class Email:
+    def __init__(self):
+
+    def send_email(self, user, message, recipient):
+
+class Report:
+    def __init__(self):
+    
+    def create_report(self, user, message):
+
+
+What are the benefits of refactoring the original code using SRP?
+    If there is a change to one function or class it doesn't affect other classes and functions saving time changing lots of code.
+
+How does the new design improve maintainability?
+    Less time changing all of the code instead you only have to change one portion of the implemenetation.
+
+How would this help if we wanted to swap the database?
+    You only have to change database class.
