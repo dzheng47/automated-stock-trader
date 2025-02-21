@@ -38,7 +38,6 @@ Likely to be monolithic
 AI to look at stock prices
 
 ## **Test Environment:**
-[Define how the application will be tested. Will you use automated tests? What environment will the tests run in?]
 Simulated User account will be tested to maker sure all features are functional
 Fake user, fake money
 
@@ -47,21 +46,16 @@ Fake user, fake money
 # **Team Setup**
 
 ## **Team Members:**
-[List all team members involved in the project.]
 Matthew, Alex, Daniel
 
 ## **Team Roles:**
-[Define roles for each team member, such as developer, designer, project manager, QA tester, etc.]
 All team members will be developers, designers, and QA testers.
 
 ## **Team Norms:**
-[Establish how the team will communicate, how often meetings will happen, and any other ground rules for collaboration.]
 Meet within class and more as needed.
 
 ## **Application Stack:**
-[List all the technologies being used in the project, including programming languages, frameworks, and tools.]
 Javascript, Node.js, PostgreSQL
 
 ### **Libraries/Frameworks:**
-[List any specific libraries or frameworks your application will use, such as React, Flask, Django, etc.]
 React
