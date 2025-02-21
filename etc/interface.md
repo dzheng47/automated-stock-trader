@@ -32,3 +32,18 @@ How does the new design improve maintainability?
 
 How would this help if we wanted to swap the database?
     You only have to change database class.
+
+
+Part 2:
+
+class User:
+    pass
+
+class Database:
+    pass
+
+class trade:
+    pass
+
+class Bank_interaction:
+    pass
