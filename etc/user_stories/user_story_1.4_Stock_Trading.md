@@ -1,4 +1,4 @@
-# Margins
+# Auto Stock Trading
 
 ## **Persona**
 - **Name:** Bob the investor
@@ -10,8 +10,8 @@
 
 ## **User Story**
 As an investor,  
-I want to input margins,  
-so that I don't have to worry about manually checking stock status to buy and sell.
+I want the application to buy and sell stocks for me,  
+so that I don't have to always be on the app to do so myself.
 
 ---
 
