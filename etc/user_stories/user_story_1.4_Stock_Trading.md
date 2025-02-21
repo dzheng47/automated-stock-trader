@@ -16,9 +16,10 @@ so that I don't have to always be on the app to do so myself.
 ---
 
 ## **Acceptance Criteria**
-- [Define the success conditions for this feature]
-- [How will we know when this is done?]
-- [What must be functional before release?]
+- Feature is completed if we can buy/sell stock automatically
+- Needs to buy and sell at the correct margins
+- Needs to work with the account balance
+- This feature needs to be functional before release
 
 ---
 
