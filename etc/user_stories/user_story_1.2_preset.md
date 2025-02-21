@@ -16,9 +16,9 @@ so I can have a margin if I don't know how to make my own.
 ---
 
 ## **Acceptance Criteria**
-- [Define the success conditions for this feature]
-- [How will we know when this is done?]
-- [What must be functional before release?]
+- Must have multiple presets
+- User should be able to see what preset is currently being used
+- Feature should be done before release
 
 ---
 
