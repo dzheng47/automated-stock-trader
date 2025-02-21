@@ -6,7 +6,7 @@
 - **Nginx** → [nginx:latest](https://hub.docker.com/_/nginx)
 
 ## **Database**
-- **PostgreSQL** → [postgres:15](https://hub.docker.com/_/postgres)
+- **PostgreSQL** → [postgres:latest](https://hub.docker.com/_/postgres)
 
 ## **Additional Dependencies**
 - React, no docker image
