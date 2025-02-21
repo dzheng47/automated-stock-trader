@@ -16,9 +16,8 @@ so that I don't have to worry about manually checking stock status to buy and se
 ---
 
 ## **Acceptance Criteria**
-- [Define the success conditions for this feature]
-- [How will we know when this is done?]
-- [What must be functional before release?]
+- Should be very simple for user to input 1 number for buying margin and 1 number for selling margin
+- Must be functional before release
 
 ---
 
