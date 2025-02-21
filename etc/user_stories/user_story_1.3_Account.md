@@ -16,9 +16,9 @@ so that the money I put in can be used to buy stock.
 ---
 
 ## **Acceptance Criteria**
-- [Define the success conditions for this feature]
-- [How will we know when this is done?]
-- [What must be functional before release?]
+- Should be able to deposit and withdraw money to and from account
+- It is done once it is able to perform money transactions without issues
+- Feature should be functional before release
 
 ---
 
