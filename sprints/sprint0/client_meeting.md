@@ -22,7 +22,7 @@
 
 ## Requirements Attempted in next Sprint
 
-<< TBD >>
+Accessible Stock Data
 
 # Milestone Status
 
