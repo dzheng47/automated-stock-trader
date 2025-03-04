@@ -2,49 +2,49 @@
 
 *note: replace anything surrounded by << >> and **remove** the << >>*
 
-**Attended**: << record the team members in attendance (virtual counts as long as they are participating) >>
+**Attended**: Daniel, Alex, Matthew
 
-**DATE**: << meeting date >>
+**DATE**: 3/3/2025
 
 ***
 
-## Sprint << num >> Review
+## Sprint 1 Review
 
 ### SRS Sections Updated
 
-<< List any SRS sections that were updated in the last sprint >>
+Requirements section of SRS updated with new requirements.
 
 ### User Story
 
-<< Corresponding User Stories completed in this sprint >>
+One part of the stock price tracker user story completed.
 
 ### Sprint Requirements Attempted
 
-<< The corresponding SRS requirement that the team completed in the last sprint >>
+Getting stock data from API.
 
 ### Completed Requirements
 
-<< The work that's been completed in this sprint >>
+Getting stock data from API.
 
 ### Incomplete Requirements
 
-<< The work that has not been completed in this sprint. Be VERY detailed and specific regarding what isn't working and what needs to be completed >>
+None.
 
 ### The summary of the entire project
 
-<< A general overview of the entire project >>
+The goal of the project is to make an automatic trading app.
 
 ***
 
-## Sprint << num >> Planning
+## Sprint 2 Planning
 
 ## Requirements Flex
 
-<< # >>/5 requirement flexes remaining
+5/5 requirement flexes remaining
 
 ## Technical Debt
 
-<< Any requirements from the previous sprint that are using a technical flex >>
+None.
 
 ### Requirement Target
 
