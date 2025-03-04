@@ -49,9 +49,9 @@ Fake user, fake money
 Matthew, Alex, Daniel
 
 ## **Team Roles:**
-Alex - Backend & QA
-Matthew - Frontend & QA
-Daniel - Project Manager & QA
+Alex - Backend & QA  
+Matthew - Frontend & QA  
+Daniel - Project Manager & QA  
 
 ## **Team Norms:**
 Meet within class and more as needed.
