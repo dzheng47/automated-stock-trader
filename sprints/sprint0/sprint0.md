@@ -49,13 +49,15 @@ Fake user, fake money
 Matthew, Alex, Daniel
 
 ## **Team Roles:**
-All team members will be developers, designers, and QA testers.
+Alex - Backend & QA
+Matthew - Frontend & QA
+Daniel - Project Manager & QA
 
 ## **Team Norms:**
 Meet within class and more as needed.
 
 ## **Application Stack:**
-Javascript, Node.js, PostgreSQL
+Javascript, MongoDB, Express.js, React, Node.js
 
 ### **Libraries/Frameworks:**
-React
+React, Express.js
