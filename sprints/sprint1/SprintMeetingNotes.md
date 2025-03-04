@@ -20,11 +20,11 @@ One part of the stock price tracker user story completed.
 
 ### Sprint Requirements Attempted
 
-Getting stock data from API.
+Access Stock Data
 
 ### Completed Requirements
 
-Getting stock data from API.
+Access Stock Data
 
 ### Incomplete Requirements
 
@@ -33,6 +33,7 @@ None.
 ### The summary of the entire project
 
 The goal of the project is to make an automatic trading app.
+So far we can get stock prices from an API.
 
 ***
 
