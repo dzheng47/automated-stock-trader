@@ -1,6 +1,6 @@
 ## Client Meeting Notes
 
-**Project Name:** [The Stock Trader(Temp)]
+**Project Name:** [Auto Stock Trader]
 **Date:** [02/05/2025]
 **Client Name:** [Matt]
 **Interviewed By:** [Alex, Daniel]
