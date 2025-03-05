@@ -49,24 +49,29 @@ None.
 
 ### Requirement Target
 
-<< The corresponding SRS requirement that our team will be complete in next sprint >>
+Display Stock Prices on a Webpage
 
 ### User Stories
 
-<< Corresponding User Stories >>
+Stock Price Tracker
 
 ### Planning
 
-<< Our team's detailed plan to complete the sprint >>
+Connect Stock API to our server
+Use our server to display stock data on a webpage
 
 ### Action Items
 
-<< A list of things that need to happen in our for our team to complete the sprint >>
+Make sure we have a running server
+Make a webpage
+Display stock data on webpage
 
 ### Issues and Risks
 
-<< A list of potential obstacles that could keep us from completing the sprint and what's being done about them >>
+Connecting different pieces of code might be challenging
 
 ### Team Work Assignments
 
-<< A list of each team member and their works assignments for this sprint >>
+Alex will connect the API to our server
+Matt will make sure an empty webpage
+Daniel and Matt will work on getting the webpage to display stock data
