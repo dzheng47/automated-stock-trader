@@ -2,70 +2,76 @@
 
 *note: replace anything surrounded by << >> and **remove** the << >>*
 
-**Attended**: << record the team members in attendance (virtual counts as long as they are participating) >>
+**Attended**: Daniel, Alex, Matthew  
 
-**DATE**: << meeting date >>
+**DATE**: 03/15/2025
 
 ***
 
-## Sprint << num >> Review
+## Sprint 2 Review
 
 ### SRS Sections Updated
 
-<< List any SRS sections that were updated in the last sprint >>
+Software Architecture Diagram section added with two subsections.
 
 ### User Story
 
-<< Corresponding User Stories completed in this sprint >>
+Stock Price tracker completed
 
 ### Sprint Requirements Attempted
 
-<< The corresponding SRS requirement that the team completed in the last sprint >>
+Display stock data on a webpage
 
 ### Completed Requirements
 
-<< The work that's been completed in this sprint >>
+Display stock data on a webpage
 
 ### Incomplete Requirements
 
-<< The work that has not been completed in this sprint. Be VERY detailed and specific regarding what isn't working and what needs to be completed >>
+None
 
 ### The summary of the entire project
 
-<< A general overview of the entire project >>
+The goal is to make an automated stock trader. So far, we have a webpage to search for the current prices of stock based on input.
 
 ***
 
-## Sprint << num >> Planning
+## Sprint 3 Planning
 
 ## Requirements Flex
 
-<< # >>/5 requirement flexes remaining
+5/5 requirement flexes remaining
 
 ## Technical Debt
 
-<< Any requirements from the previous sprint that are using a technical flex >>
+None
 
 ### Requirement Target
 
-<< The corresponding SRS requirement that our team will be complete in next sprint >>
+Account Connection
 
 ### User Stories
 
-<< Corresponding User Stories >>
+User Accounts
 
 ### Planning
 
-<< Our team's detailed plan to complete the sprint >>
+We need to create a paper trading account
+We need to connect the account to our app
+We need to check if we can log out
 
 ### Action Items
 
-<< A list of things that need to happen in our for our team to complete the sprint >>
+We need to create a paper trading account
+We need to connect the account to our app
+We need to check if we can log out
 
 ### Issues and Risks
 
-<< A list of potential obstacles that could keep us from completing the sprint and what's being done about them >>
+Overextending scope or trouble with account connection
 
 ### Team Work Assignments
 
-<< A list of each team member and their works assignments for this sprint >>
+Matt will figure out how to create a paper trading account  
+Alex will connect the account to our program  
+Daniel will test if connection works or if we can log out  
