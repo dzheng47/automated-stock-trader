@@ -56,15 +56,13 @@ User Accounts
 
 ### Planning
 
-We need to create a paper trading account
-We need to connect the account to our app
-We need to check if we can log out
+We need to make sure the user can use our app while connected to their trading account  
 
 ### Action Items
 
-We need to create a paper trading account
-We need to connect the account to our app
-We need to check if we can log out
+We need to create a paper trading account  
+We need to connect the account to our app  
+We need to check if we can log out  
 
 ### Issues and Risks
 
