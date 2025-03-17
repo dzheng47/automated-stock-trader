@@ -48,7 +48,7 @@ None
 
 ### Requirement Target
 
-Account Connection
+Database Setup
 
 ### User Stories
 
@@ -56,20 +56,20 @@ User Accounts
 
 ### Planning
 
-We need to make sure the user can use our app while connected to their trading account  
+We need to make sure we have a database that can store user information
 
 ### Action Items
 
-We need to create a paper trading account  
-We need to connect the account to our app  
-We need to check if we can log out  
+We need to setup a mongoDB server  
+We need to create our database  
+We need to create collection/document types    
 
 ### Issues and Risks
 
-Overextending scope or trouble with account connection
+Overextending scope or trouble with database setup
 
 ### Team Work Assignments
 
-Matt will figure out how to create a paper trading account  
-Alex will connect the account to our program  
-Daniel will test if connection works or if we can log out  
+Matt will figure out how to create a mongodb server
+Alex will connect the mongoDB database to our server
+Daniel will make the collection/document types  
