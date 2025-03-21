@@ -5,16 +5,36 @@ require('dotenv').config();
 
 const express = require('express');
 const axios = require('axios');
+const mongoose = require('mongoose');  // <-- Added Mongoose
 const app = express();
 
 const PORT = process.env.PORT || 8038;
 
-// Ensure API key exists
+// Ensure required API keys exist
 if (!process.env.ALPHA_VANTAGE_API_KEY) {
   console.error('Error: ALPHA_VANTAGE_API_KEY not found in environment variables.');
   process.exit(1);
 }
 const ALPHA_VANTAGE_API_KEY = process.env.ALPHA_VANTAGE_API_KEY;
+
+if (!process.env.MONGODB_URI) {
+  console.error('Error: MONGODB_URI not found in environment variables.');
+  process.exit(1);
+}
+
+// Connect to MongoDB using Mongoose
+mongoose.connect(process.env.MONGODB_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(() => console.log('Connected to MongoDB'))
+.catch((error) => {
+  console.error('MongoDB connection error:', error);
+  process.exit(1);
+});
+
+// Middleware to parse JSON bodies
+app.use(express.json());
 
 // A basic route to confirm the server is running
 app.get('/', (req, res) => {
