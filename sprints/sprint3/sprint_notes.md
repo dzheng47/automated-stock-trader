@@ -12,27 +12,27 @@
 
 ### SRS Sections Updated
 
-<< List any SRS sections that were updated in the last sprint >>
+Testing section added and requirements section updated.
 
 ### User Story
 
-<< Corresponding User Stories completed in this sprint >>
+1.3 Accounts
 
 ### Sprint Requirements Attempted
 
-<< The corresponding SRS requirement that the team completed in the last sprint >>
+Creating database to store user login information 
 
 ### Completed Requirements
 
-<< The work that's been completed in this sprint >>
+Creating database to store user login information 
 
 ### Incomplete Requirements
 
-<< The work that has not been completed in this sprint. Be VERY detailed and specific regarding what isn't working and what needs to be completed >>
+None
 
 ### The summary of the entire project
 
-<< A general overview of the entire project >>
+Automated stock trader, stock quotes done, webapp for UI, server handles API and Database
 
 ***
 
@@ -40,11 +40,11 @@
 
 ## Requirements Flex
 
-<< # >>/5 requirement flexes remaining
+5/5 requirement flexes remaining
 
 ## Technical Debt
 
-<< Any requirements from the previous sprint that are using a technical flex >>
+None
 
 ### Requirement Target
 
