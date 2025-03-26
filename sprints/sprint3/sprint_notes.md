@@ -48,24 +48,25 @@ None
 
 ### Requirement Target
 
-<< The corresponding SRS requirement that our team will be complete in next sprint >>
+Signup form on Webapp
 
 ### User Stories
 
-<< Corresponding User Stories >>
+User Accounts
 
 ### Planning
 
-<< Our team's detailed plan to complete the sprint >>
+Make a form on the webapp and take user input and save it as they signup
 
 ### Action Items
 
-<< A list of things that need to happen in our for our team to complete the sprint >>
+Make a signup form
+Make methods to take that data and save it into database
 
 ### Issues and Risks
 
-<< A list of potential obstacles that could keep us from completing the sprint and what's being done about them >>
+None
 
 ### Team Work Assignments
 
-<< A list of each team member and their works assignments for this sprint >>
+We will first make the methods then create the webapp signup form
