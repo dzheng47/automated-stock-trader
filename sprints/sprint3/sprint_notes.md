@@ -48,25 +48,33 @@ None
 
 ### Requirement Target
 
-Signup form on Webapp
+Connect paper trading account  
+Refactor API for better integration  
+Implement buying and selling of stock
 
 ### User Stories
 
 User Accounts
+Stock Trading
 
 ### Planning
 
-Make a form on the webapp and take user input and save it as they signup
+We will first refactor the API code  
+Then we will connect a paper trading account  
+Then we will implement methods to buy/sell stock
 
 ### Action Items
 
-Make a signup form
-Make methods to take that data and save it into database
+Connect paper trading account  
+Refactor API for better integration  
+Implement buying and selling of stock
 
 ### Issues and Risks
 
-None
+Refactoring code might take more time than expected
 
 ### Team Work Assignments
 
-We will first make the methods then create the webapp signup form
+Matthew - Connect paper trading account  
+Alex - Refactor API for better integration  
+Daniel - Implement buying and selling of stock
