@@ -1,8 +1,8 @@
 {
-  "name": "alpha-vantage-quotes",
+  "name": "alpaca-quotes",
   "version": "1.0.0",
   "type": "module",
-  "main": "index.js",
+  "main": "stock-quote.js",
   "scripts": {
     "start": "node stock-quote.js",
     "test": "echo \"Error: no test specified\" && exit 1"

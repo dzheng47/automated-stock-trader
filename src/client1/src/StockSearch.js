@@ -1,79 +1,81 @@
-// StockSearch.js
-
 import React, { useState } from 'react';
+import axios from 'axios';
 
-const StockSearch = () => {
+function StockSearch() {
   const [symbol, setSymbol] = useState('');
-  const [stockData, setStockData] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [quote, setQuote] = useState(null);
+  const [orderQty, setOrderQty] = useState('');
+  const [message, setMessage] = useState('');
 
-  // Function to handle the search
-  const handleSearch = async () => {
-    if (!symbol) return;
-    setLoading(true);
-    setError(null);
-    setStockData(null);
-    
+  // Fetch the stock quote from the server
+  const handleSearch = async (e) => {
+    e.preventDefault();
+    setMessage('');
     try {
-      // Make a GET request to your server endpoint
-      const response = await fetch(`/api/stock-quote?symbol=${encodeURIComponent(symbol)}`);
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Error fetching stock data');
-      }
-      const data = await response.json();
-      setStockData(data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+      const res = await axios.get(`/api/stock-quote?symbol=${symbol}`);
+      setQuote(res.data);
+    } catch (error) {
+      setMessage('Error fetching stock quote.');
     }
   };
 
-  // Handle Enter key for search input
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      handleSearch();
+  // Submit a buy or sell order to the server
+  const handleOrder = async (side) => {
+    if (!orderQty || isNaN(orderQty) || orderQty <= 0) {
+      setMessage('Please enter a valid order quantity.');
+      return;
+    }
+    try {
+      const orderData = {
+        symbol: quote.symbol,
+        qty: Number(orderQty),
+        side: side
+      };
+      const res = await axios.post('/api/order', orderData);
+      setMessage(`Order submitted: ${side} ${orderQty} shares of ${quote.symbol}.`);
+    } catch (error) {
+      setMessage('Error submitting order.');
     }
   };
 
   return (
-    <div style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>
-      <h1>Stock Search</h1>
-      <div style={{ marginBottom: '10px' }}>
+    <div>
+      <h2>Stock Search</h2>
+      <form onSubmit={handleSearch}>
         <input
           type="text"
           placeholder="Enter stock symbol (e.g., AAPL)"
           value={symbol}
-          onChange={e => setSymbol(e.target.value)}
-          onKeyDown={handleKeyDown}
-          style={{ padding: '8px', fontSize: '16px' }}
+          onChange={(e) => setSymbol(e.target.value.toUpperCase())}
         />
-        <button onClick={handleSearch} style={{ padding: '8px 12px', fontSize: '16px', marginLeft: '5px' }}>
-          Search
-        </button>
-      </div>
-      {loading && <p>Loading...</p>}
-      {error && <p style={{ color: 'red' }}>Error: {error}</p>}
-      {stockData && (
-        <div style={{ border: '1px solid #ddd', padding: '15px', borderRadius: '5px' }}>
-          <h2>{stockData.symbol}</h2>
-          <ul style={{ listStyle: 'none', padding: 0 }}>
-            <li><strong>Price:</strong> ${stockData.price}</li>
-            <li><strong>Open:</strong> ${stockData.open}</li>
-            <li><strong>High:</strong> ${stockData.high}</li>
-            <li><strong>Low:</strong> ${stockData.low}</li>
-            <li><strong>Volume:</strong> {stockData.volume}</li>
-            <li><strong>Latest Trading Day:</strong> {stockData.latestTradingDay}</li>
-            <li><strong>Previous Close:</strong> ${stockData.previousClose}</li>
-            <li><strong>Change:</strong> {stockData.change}</li>
-            <li><strong>Change Percent:</strong> {stockData.changePercent}</li>
-          </ul>
+        <button type="submit">Search</button>
+      </form>
+
+      {quote && (
+        <div>
+          <h3>{quote.symbol} Quote</h3>
+          <p>Price: ${quote.price.toFixed(2)}</p>
+          <p>Open: ${quote.open.toFixed(2)}</p>
+          <p>High: ${quote.high.toFixed(2)}</p>
+          <p>Low: ${quote.low.toFixed(2)}</p>
+          <p>Volume: {quote.volume.toLocaleString()}</p>
+          <div style={{ marginTop: '1em' }}>
+            <h4>Place Order</h4>
+            <input
+              type="number"
+              placeholder="Order Quantity"
+              value={orderQty}
+              onChange={(e) => setOrderQty(e.target.value)}
+            />
+            <button onClick={() => handleOrder('buy')}>Buy</button>
+            <button onClick={() => handleOrder('sell')}>Sell</button>
+          </div>
         </div>
       )}
+
+      {message && <p>{message}</p>}
     </div>
   );
-};
+}
 
 export default StockSearch;

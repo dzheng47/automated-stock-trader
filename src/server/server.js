@@ -1,101 +1,113 @@
-// server.js
+import express from 'express';
+import dotenv from 'dotenv';
+import mongoose from 'mongoose';
+import axios from 'axios';
+import cors from 'cors';
 
-// Load environment variables from .env
-require('dotenv').config();
+dotenv.config();
 
-const express = require('express');
-const axios = require('axios');
-const mongoose = require('mongoose');  // <-- Added Mongoose
 const app = express();
-
-const PORT = process.env.PORT || 8038;
-
-// Ensure required API keys exist
-if (!process.env.ALPHA_VANTAGE_API_KEY) {
-  console.error('Error: ALPHA_VANTAGE_API_KEY not found in environment variables.');
-  process.exit(1);
-}
-const ALPHA_VANTAGE_API_KEY = process.env.ALPHA_VANTAGE_API_KEY;
-
-if (!process.env.MONGODB_URI) {
-  console.error('Error: MONGODB_URI not found in environment variables.');
-  process.exit(1);
-}
-
-// Connect to MongoDB using Mongoose
-mongoose.connect(process.env.MONGODB_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-.then(() => console.log('Connected to MongoDB'))
-.catch((error) => {
-  console.error('MongoDB connection error:', error);
-  process.exit(1);
-});
-
-// Middleware to parse JSON bodies
 app.use(express.json());
+app.use(cors());
 
-// A basic route to confirm the server is running
-app.get('/', (req, res) => {
-  res.send('Hello from Express!');
-});
+// Connect to MongoDB
+mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+  .then(() => console.log('MongoDB connected'))
+  .catch(err => console.error('MongoDB connection error:', err));
 
-// New endpoint for fetching stock quote data
+/**
+ * Fetch stock quote data from Alpaca
+ * using the latest two daily bars.
+ */
+async function getStockQuote(symbol) {
+  try {
+    const response = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/bars`, {
+      params: {
+        timeframe: '1Day',
+        limit: 2
+      },
+      headers: {
+        'APCA-API-KEY-ID': process.env.ALPACA_API_KEY_ID,
+        'APCA-API-SECRET-KEY': process.env.ALPACA_API_SECRET_KEY
+      }
+    });
+
+    const data = response.data;
+    if (!data.bars || data.bars.length === 0) {
+      throw new Error(`No bar data found for symbol: ${symbol}`);
+    }
+    let previousBar, latestBar;
+    if (data.bars.length >= 2) {
+      previousBar = data.bars[0];
+      latestBar = data.bars[1];
+    } else {
+      previousBar = data.bars[0];
+      latestBar = data.bars[0];
+    }
+    const change = latestBar.c - previousBar.c;
+    const changePercent = previousBar.c !== 0 ? (change / previousBar.c * 100).toFixed(2) : 'N/A';
+
+    return {
+      symbol: symbol,
+      price: latestBar.c,
+      change: change,
+      changePercent: changePercent,
+      volume: latestBar.v,
+      latestTradingDay: latestBar.t,
+      previousClose: previousBar.c,
+      open: latestBar.o,
+      high: latestBar.h,
+      low: latestBar.l
+    };
+  } catch (error) {
+    console.error('Error in getStockQuote:', error.response ? error.response.data : error.message);
+    throw error;
+  }
+}
+
+// GET endpoint for fetching a stock quote
 app.get('/api/stock-quote', async (req, res) => {
   const symbol = req.query.symbol;
   if (!symbol) {
-    return res.status(400).json({ error: 'Missing required query parameter: symbol' });
+    return res.status(400).json({ error: 'Stock symbol is required' });
   }
-  
   try {
-    // Call Alpha Vantage API for the GLOBAL_QUOTE function
-    const response = await axios.get('https://www.alphavantage.co/query', {
-      params: {
-        function: 'GLOBAL_QUOTE',
-        symbol: symbol,
-        apikey: ALPHA_VANTAGE_API_KEY
-      }
-    });
-    
-    const data = response.data;
-    
-    // Check for errors from the API response
-    if (data['Error Message']) {
-      return res.status(400).json({ error: data['Error Message'] });
-    }
-    if (data['Note'] && data['Note'].includes('API call frequency')) {
-      return res.status(429).json({ error: 'API rate limit reached. Please try again later.' });
-    }
-    
-    const quote = data['Global Quote'];
-    if (!quote || Object.keys(quote).length === 0) {
-      return res.status(404).json({ error: `No data found for symbol: ${symbol}` });
-    }
-    
-    // Format and return the quote data
-    const result = {
-      symbol: quote['01. symbol'],
-      open: parseFloat(quote['02. open']),
-      high: parseFloat(quote['03. high']),
-      low: parseFloat(quote['04. low']),
-      price: parseFloat(quote['05. price']),
-      volume: parseInt(quote['06. volume']),
-      latestTradingDay: quote['07. latest trading day'],
-      previousClose: parseFloat(quote['08. previous close']),
-      change: parseFloat(quote['09. change']),
-      changePercent: quote['10. change percent']
-    };
-    
-    res.json(result);
-    
+    const quote = await getStockQuote(symbol);
+    res.json(quote);
   } catch (error) {
-    console.error(`Error fetching data for ${symbol}:`, error.message);
-    res.status(500).json({ error: 'Internal server error' });
+    res.status(500).json({ error: 'Failed to fetch stock quote' });
   }
 });
 
-// Start the server
+// POST endpoint for submitting an order to Alpaca
+app.post('/api/order', async (req, res) => {
+  const { symbol, qty, side } = req.body;
+  if (!symbol || !qty || !side) {
+    return res.status(400).json({ error: 'Missing order parameters' });
+  }
+  const order = {
+    symbol,
+    qty,
+    side,
+    type: 'market',
+    time_in_force: 'day'
+  };
+  try {
+    const alpacaResponse = await axios.post('https://paper-api.alpaca.markets/v2/orders', order, {
+      headers: {
+        'APCA-API-KEY-ID': process.env.ALPACA_API_KEY_ID,
+        'APCA-API-SECRET-KEY': process.env.ALPACA_API_SECRET_KEY,
+      }
+    });
+    res.json(alpacaResponse.data);
+  } catch (error) {
+    console.error('Order submission error:', error.response?.data || error.message);
+    res.status(500).json({ error: 'Failed to submit order' });
+  }
+});
+
+// Start the server on port 8038
+const PORT = process.env.PORT || 8038;
 app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
