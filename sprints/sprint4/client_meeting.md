@@ -4,15 +4,17 @@
 
 ## SRS Updated
 
-Testing
+UI
 
 ## Requirements Attempted in this Sprint
 
-implement storage
+- Refactor API to provide better integration
+- buy and sell Stocks
 
 ## Requirements complete
 
-implement storage
+- Refactor API to provide better integration
+- buy and sell Stocks
 
 ## Requirements incomplete
 
@@ -24,8 +26,8 @@ implement storage
 
 ## Requirements Attempted in next Sprint
 
-- Refactor API to provide better integration
-- Impelement buy and sell
+- Signup Page
+- Login Page
 
 # Milestone Status
 
