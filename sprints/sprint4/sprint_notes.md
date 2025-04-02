@@ -8,43 +8,45 @@
 
 ***
 
-## Sprint << num >> Review
+## Sprint 4 Review
 
 ### SRS Sections Updated
 
-<< List any SRS sections that were updated in the last sprint >>
+User Interface Section added
 
 ### User Story
 
-<< Corresponding User Stories completed in this sprint >>
+Buy/Sell Stock user story completed
 
 ### Sprint Requirements Attempted
 
-<< The corresponding SRS requirement that the team completed in the last sprint >>
+Refactor to Alpaca API  
+Implement buying and selling of stock  
 
 ### Completed Requirements
 
-<< The work that's been completed in this sprint >>
+Refactor to Alpaca API  
+Implement buying and selling of stock  
 
 ### Incomplete Requirements
 
-<< The work that has not been completed in this sprint. Be VERY detailed and specific regarding what isn't working and what needs to be completed >>
+None
 
 ### The summary of the entire project
 
-<< A general overview of the entire project >>
+This project is a stock trader
 
 ***
 
-## Sprint << num >> Planning
+## Sprint 5 Planning
 
 ## Requirements Flex
 
-<< # >>/5 requirement flexes remaining
+5/5 requirement flexes remaining
 
 ## Technical Debt
 
-<< Any requirements from the previous sprint that are using a technical flex >>
+None
 
 ### Requirement Target
 
