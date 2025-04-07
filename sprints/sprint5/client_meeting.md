@@ -2,9 +2,6 @@
 
 ## Sprint Notes
 
-## SRS Updated
-
-UI
 
 ## Requirements Attempted in this Sprint
 
