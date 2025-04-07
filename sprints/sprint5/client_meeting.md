@@ -5,29 +5,33 @@
 
 ## Requirements Attempted in this Sprint
 
-- Refactor API to provide better integration
-- buy and sell Stocks
+- Signup Page
+- Login Page
 
 ## Requirements complete
 
-- Refactor API to provide better integration
-- buy and sell Stocks
-
 ## Requirements incomplete
 
+- Signup Page
+- Login Page
 
 
 ## Requirement Flex Remaining
 
-5/5
-
-## Requirements Attempted in next Sprint
+3/5
 
 - Signup Page
 - Login Page
+
+## Requirements Attempted in next Sprint
+
+- Autmated Buying and Selling
 
 # Milestone Status
 
 Pass
 
 ## Requested Changes
+
+- Signup Page
+- Login Page
