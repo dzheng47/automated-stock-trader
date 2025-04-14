@@ -11,7 +11,7 @@ app.use(express.json());
 app.use(cors());
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.error('MongoDB connection error:', err));
 
@@ -21,10 +21,12 @@ mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTop
  */
 async function getStockQuote(symbol) {
   try {
+    // Try to get the most recent daily bars
     const response = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/bars`, {
       params: {
         timeframe: '1Day',
-        limit: 2
+        limit: 2,
+        feed: 'iex'
       },
       headers: {
         'APCA-API-KEY-ID': process.env.ALPACA_API_KEY_ID,
@@ -33,37 +35,68 @@ async function getStockQuote(symbol) {
     });
 
     const data = response.data;
-    if (!data.bars || data.bars.length === 0) {
-      throw new Error(`No bar data found for symbol: ${symbol}`);
+
+    if (Array.isArray(data.bars) && data.bars.length > 0) {
+      let previousBar, latestBar;
+      if (data.bars.length >= 2) {
+        previousBar = data.bars[0];
+        latestBar = data.bars[1];
+      } else {
+        previousBar = data.bars[0];
+        latestBar = data.bars[0];
+      }
+      const change = latestBar.c - previousBar.c;
+      const changePercent = previousBar.c !== 0 ? (change / previousBar.c * 100).toFixed(2) : 'N/A';
+
+      return {
+        symbol,
+        price: latestBar.c,
+        change,
+        changePercent,
+        volume: latestBar.v,
+        latestTradingDay: latestBar.t,
+        previousClose: previousBar.c,
+        open: latestBar.o,
+        high: latestBar.h,
+        low: latestBar.l,
+        source: 'bars',
+        isAfterHours: true // It's after market hours
+      };
     }
-    let previousBar, latestBar;
-    if (data.bars.length >= 2) {
-      previousBar = data.bars[0];
-      latestBar = data.bars[1];
-    } else {
-      previousBar = data.bars[0];
-      latestBar = data.bars[0];
-    }
-    const change = latestBar.c - previousBar.c;
-    const changePercent = previousBar.c !== 0 ? (change / previousBar.c * 100).toFixed(2) : 'N/A';
+
+    // If no bar data, fallback to latest quote
+    const quoteResponse = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/quotes/latest`, {
+      params: {
+        feed: 'iex'
+      },
+      headers: {
+        'APCA-API-KEY-ID': process.env.ALPACA_API_KEY_ID,
+        'APCA-API-SECRET-KEY': process.env.ALPACA_API_SECRET_KEY
+      }
+    });
+
+    const quoteData = quoteResponse.data;
 
     return {
-      symbol: symbol,
-      price: latestBar.c,
-      change: change,
-      changePercent: changePercent,
-      volume: latestBar.v,
-      latestTradingDay: latestBar.t,
-      previousClose: previousBar.c,
-      open: latestBar.o,
-      high: latestBar.h,
-      low: latestBar.l
+      symbol,
+      price: quoteData.quote.ap, // ask price
+      change: null,
+      changePercent: null,
+      volume: null,
+      latestTradingDay: quoteData.quote.t,
+      previousClose: null,
+      open: null,
+      high: null,
+      low: null,
+      source: 'quote',
+      isAfterHours: true // It's after market hours
     };
   } catch (error) {
-    console.error('Error in getStockQuote:', error.response ? error.response.data : error.message);
+    console.error('Error in getStockQuote:', error.response?.data || error.message);
     throw error;
   }
 }
+
 
 // GET endpoint for fetching a stock quote
 app.get('/api/stock-quote', async (req, res) => {

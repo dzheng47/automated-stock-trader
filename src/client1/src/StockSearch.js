@@ -52,28 +52,31 @@ function StockSearch() {
       </form>
 
       {quote && (
-        <div>
-          <h3>{quote.symbol} Quote</h3>
-          <p>Price: ${quote.price.toFixed(2)}</p>
-          <p>Open: ${quote.open.toFixed(2)}</p>
-          <p>High: ${quote.high.toFixed(2)}</p>
-          <p>Low: ${quote.low.toFixed(2)}</p>
-          <p>Volume: {quote.volume.toLocaleString()}</p>
-          <div style={{ marginTop: '1em' }}>
-            <h4>Place Order</h4>
-            <input
-              type="number"
-              placeholder="Order Quantity"
-              value={orderQty}
-              onChange={(e) => setOrderQty(e.target.value)}
-            />
-            <button onClick={() => handleOrder('buy')}>Buy</button>
-            <button onClick={() => handleOrder('sell')}>Sell</button>
-          </div>
+      <div>
+        <h3>{quote.symbol} Quote</h3>
+        {quote.isAfterHours ? (
+          <p style={{ color: 'orange', fontWeight: 'bold' }}>Market is closed, last open-market price below:</p>
+        ) : null}
+        <p>Price: ${quote.price.toFixed(2)}</p>
+        {quote.open && <p>Open: ${quote.open.toFixed(2)}</p>}
+        {quote.high && <p>High: ${quote.high.toFixed(2)}</p>}
+        {quote.low && <p>Low: ${quote.low.toFixed(2)}</p>}
+        {quote.volume && <p>Volume: {quote.volume.toLocaleString()}</p>}
+        <div style={{ marginTop: '1em' }}>
+          <h4>Place Order</h4>
+          <input
+            type="number"
+            placeholder="Order Quantity"
+            value={orderQty}
+            onChange={(e) => setOrderQty(e.target.value)}
+          />
+          <button onClick={() => handleOrder('buy')}>Buy</button>
+          <button onClick={() => handleOrder('sell')}>Sell</button>
         </div>
-      )}
+      </div>
+    )}
 
-      {message && <p>{message}</p>}
+    {message && <p>{message}</p>}
     </div>
   );
 }
