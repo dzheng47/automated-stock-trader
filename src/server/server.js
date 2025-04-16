@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import axios from 'axios';
 import cors from 'cors';
+import userRoutes from './routes/user.js';
 
 dotenv.config();
 
@@ -14,6 +15,10 @@ app.use(cors());
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.error('MongoDB connection error:', err));
+
+
+// Mount user auth routes
+app.use('/api/users', userRoutes);
 
 /**
  * Fetch stock quote data from Alpaca

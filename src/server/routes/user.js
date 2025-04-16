@@ -1,7 +1,7 @@
-// routes/users.js
-const express = require('express');
+// routes/user.js
+import express from 'express';
 const router = express.Router();
-const User = require('../models/User');
+import User from '../models/User.js';
 
 // POST /api/users/signup – Create a new user
 router.post('/signup', async (req, res) => {
@@ -33,4 +33,4 @@ router.post('/login', async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

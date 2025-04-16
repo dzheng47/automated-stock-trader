@@ -1,3 +1,4 @@
+/* Global styles */
 .App {
   text-align: center;
 }
@@ -12,7 +13,16 @@
     animation: App-logo-spin infinite 20s linear;
   }
 }
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
 
+/* App Header */
 .App-header {
   background-color: #282c34;
   min-height: 100vh;
@@ -24,15 +34,63 @@
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* Navbar styling */
+.navbar {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ddd;
+  justify-content: center;
+}
+.navbar ul {
+  list-style-type: none; /* Removes the bullet points */
+  padding: 0; /* Removes any default padding */
+  margin: 0; /* Removes any default margin */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.navbar li {
+  display: inline-block; /* Makes the list items appear side by side */
+  margin-right: 1rem; /* Adds space between the list items */
+}
+
+/* Page container styles */
+.home-container,
+.signup-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 2rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+form input {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #0056b3;
 }
