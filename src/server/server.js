@@ -65,7 +65,7 @@ async function getStockQuote(symbol) {
         high: latestBar.h,
         low: latestBar.l,
         source: 'bars',
-        isAfterHours: true // It's after market hours
+        isAfterHours: false
       };
     }
 
