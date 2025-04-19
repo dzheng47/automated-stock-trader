@@ -1,4 +1,3 @@
-// src/pages/Signup.js
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
@@ -17,9 +16,9 @@ function Signup() {
       await axios.post('/api/users/signup', {
         username,
         email,
-        password
+        password,
       });
-      navigate('/login'); // Redirect to login after successful signup
+      navigate('/login'); // Redirect to login page after successful signup
     } catch (err) {
       setError('Error signing up. Please try again.');
     }
@@ -29,30 +28,33 @@ function Signup() {
     <div className="signup-container">
       <h2>Signup</h2>
       <form onSubmit={handleSubmit}>
-        <div>
+        <div className="form-group">
           <label>Username</label>
           <input
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
+            placeholder="Enter your username"
             required
           />
         </div>
-        <div>
+        <div className="form-group">
           <label>Email</label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
             required
           />
         </div>
-        <div>
+        <div className="form-group">
           <label>Password</label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter your password"
             required
           />
         </div>

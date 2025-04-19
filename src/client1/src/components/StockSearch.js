@@ -70,8 +70,8 @@ function StockSearch() {
             value={orderQty}
             onChange={(e) => setOrderQty(e.target.value)}
           />
-          <button onClick={() => handleOrder('buy')}>Buy</button>
-          <button onClick={() => handleOrder('sell')}>Sell</button>
+          <button className="order-button buy" onClick={() => handleOrder('buy')}>Buy</button>
+          <button className="order-button sell" onClick={() => handleOrder('sell')}>Sell</button>
         </div>
       </div>
     )}

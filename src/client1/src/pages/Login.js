@@ -1,31 +1,60 @@
-import React from 'react';
+import React, { useState } from 'react';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
-const Login = () => {
+function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await axios.post('/api/users/login', {
+        email,
+        password,
+      });
+
+      if (response.data.message === 'Login successful') {
+        navigate('/dashboard'); // Redirect to a dashboard or home page after login
+      }
+    } catch (err) {
+      setError('Invalid credentials. Please try again.');
+    }
+  };
+
   return (
-    <div className="login-container" style={styles.container}>
+    <div className="login-container">
       <h2>Login</h2>
-      <form style={styles.form}>
-        {/* You can add fields here later */}
-        <p>This is a placeholder login form.</p>
+      <form onSubmit={handleSubmit}>
+        <div className="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+        <div className="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+        {error && <p style={{ color: 'red' }}>{error}</p>}
+        <button type="submit">Login</button>
       </form>
     </div>
   );
-};
-
-const styles = {
-  container: {
-    maxWidth: '400px',
-    margin: '80px auto',
-    padding: '2rem',
-    border: '1px solid #ccc',
-    borderRadius: '8px',
-    textAlign: 'center',
-    boxShadow: '0 0 10px rgba(0,0,0,0.1)',
-  },
-  form: {
-    display: 'flex',
-    flexDirection: 'column',
-  },
-};
+}
 
 export default Login;
+
