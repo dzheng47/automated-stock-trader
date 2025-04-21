@@ -2,70 +2,76 @@
 
 *note: replace anything surrounded by << >> and **remove** the << >>*
 
-**Attended**: << record the team members in attendance (virtual counts as long as they are participating) >>
+**Attended**: Daniel, Matt, Alex
 
-**DATE**: << meeting date >>
+**DATE**: 4/7/2025
 
 ***
 
-## Sprint << num >> Review
+## Sprint 5 Review
 
 ### SRS Sections Updated
 
-<< List any SRS sections that were updated in the last sprint >>
+None
 
 ### User Story
 
-<< Corresponding User Stories completed in this sprint >>
+None
 
 ### Sprint Requirements Attempted
 
-<< The corresponding SRS requirement that the team completed in the last sprint >>
+Login Page
+Signup Page
 
 ### Completed Requirements
 
-<< The work that's been completed in this sprint >>
+None
 
 ### Incomplete Requirements
 
-<< The work that has not been completed in this sprint. Be VERY detailed and specific regarding what isn't working and what needs to be completed >>
+Login Page
+Signup Page
 
 ### The summary of the entire project
 
-<< A general overview of the entire project >>
+Signup and login page still need to be done
 
 ***
 
-## Sprint << num >> Planning
+## Sprint 6 Planning
 
 ## Requirements Flex
 
-<< # >>/5 requirement flexes remaining
+3/5 requirement flexes remaining
 
 ## Technical Debt
 
-<< Any requirements from the previous sprint that are using a technical flex >>
+Login Page
+Signup Page
 
 ### Requirement Target
 
-<< The corresponding SRS requirement that our team will be complete in next sprint >>
+Automation
 
 ### User Stories
 
-<< Corresponding User Stories >>
+Stock Trading
 
 ### Planning
 
-<< Our team's detailed plan to complete the sprint >>
+Complete signup and login pages
+Complete Automation
 
 ### Action Items
 
-<< A list of things that need to happen in our for our team to complete the sprint >>
+Complete signup and login pages
+Complete Automation
 
 ### Issues and Risks
 
-<< A list of potential obstacles that could keep us from completing the sprint and what's being done about them >>
+Might not finish automation as it is a big sprint goal
 
 ### Team Work Assignments
 
-<< A list of each team member and their works assignments for this sprint >>
+Complete signup and login pages
+Complete Automation
