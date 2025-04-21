@@ -2,17 +2,17 @@
 
 *note: replace anything surrounded by << >> and **remove** the << >>*
 
-**Attended**: << record the team members in attendance (virtual counts as long as they are participating) >>
+**Attended**: Matt, Alex, Daniel
 
-**DATE**: << meeting date >>
+**DATE**: 4/21/2025
 
 ***
 
-## Sprint << num >> Review
+## Sprint 6 Review
 
 ### SRS Sections Updated
 
-<< List any SRS sections that were updated in the last sprint >>
+Project Status section added
 
 ### User Story
 
@@ -36,7 +36,7 @@
 
 ***
 
-## Sprint << num >> Planning
+## Sprint 7 Planning
 
 ## Requirements Flex
 
