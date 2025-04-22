@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import api from '../api';
 
 function Signup() {
   const [username, setUsername] = useState('');
@@ -13,10 +14,10 @@ function Signup() {
     e.preventDefault();
 
     try {
-      await axios.post('/api/users/signup', {
-        username,
-        email,
-        password,
+      await api.post('/users/signup', { 
+        username, 
+        email, 
+        password 
       });
       navigate('/login'); // Redirect to login page after successful signup
     } catch (err) {

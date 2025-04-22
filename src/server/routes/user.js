@@ -1,14 +1,19 @@
 // routes/user.js
 import express from 'express';
-const router = express.Router();
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
-// POST /api/users/signup – Create a new user
+const router = express.Router();
+const SALT_ROUNDS = 10;
+
+// POST /api/users/signup
 router.post('/signup', async (req, res) => {
   try {
     const { username, email, password } = req.body;
-    // Create and save a new user (remember: hash the password in production)
-    const newUser = new User({ username, email, password });
+    // hash the password
+    const hashed = await bcrypt.hash(password, SALT_ROUNDS);
+    const newUser = new User({ username, email, password: hashed });
     await newUser.save();
     res.status(201).json({ message: 'User created successfully' });
   } catch (err) {
@@ -17,16 +22,27 @@ router.post('/signup', async (req, res) => {
   }
 });
 
-// POST /api/users/login – Authenticate a user (simplified)
+// POST /api/users/login
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
-    const user = await User.findOne({ email, password });
+    // find user by email
+    const user = await User.findOne({ email });
     if (!user) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
-    // In production, return a token (e.g., JWT) instead of the full user object
-    res.json({ message: 'Login successful', user });
+    // compare password
+    const valid = await bcrypt.compare(password, user.password);
+    if (!valid) {
+      return res.status(401).json({ error: 'Invalid credentials' });
+    }
+    // sign a JWT
+    const token = jwt.sign(
+      { id: user._id, username: user.username },
+      process.env.JWT_SECRET,
+      { expiresIn: process.env.JWT_EXPIRES_IN }
+    );
+    res.json({ message: 'Login successful', token });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Error logging in' });

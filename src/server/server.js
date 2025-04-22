@@ -1,9 +1,12 @@
+// server/server.js
 import express from 'express';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import axios from 'axios';
 import cors from 'cors';
+
 import userRoutes from './routes/user.js';
+import { requireAuth } from './middleware/auth.js';
 
 dotenv.config();
 
@@ -12,99 +15,88 @@ app.use(express.json());
 app.use(cors());
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI)
+mongoose
+  .connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => console.log('MongoDB connected'))
   .catch(err => console.error('MongoDB connection error:', err));
 
-
-// Mount user auth routes
+// Mount auth routes (signup & login)
 app.use('/api/users', userRoutes);
 
 /**
  * Fetch stock quote data from Alpaca
- * using the latest two daily bars.
+ * using the latest two daily bars (or fallback to latest quote).
  */
 async function getStockQuote(symbol) {
   try {
-    // Try to get the most recent daily bars
-    const response = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/bars`, {
-      params: {
-        timeframe: '1Day',
-        limit: 2,
-        feed: 'iex'
-      },
+    // Daily bars endpoint
+    const resp = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/bars`, {
+      params: { timeframe: '1Day', limit: 2, feed: 'iex' },
       headers: {
         'APCA-API-KEY-ID': process.env.ALPACA_API_KEY_ID,
         'APCA-API-SECRET-KEY': process.env.ALPACA_API_SECRET_KEY
       }
     });
 
-    const data = response.data;
-
+    const data = resp.data;
     if (Array.isArray(data.bars) && data.bars.length > 0) {
-      let previousBar, latestBar;
-      if (data.bars.length >= 2) {
-        previousBar = data.bars[0];
-        latestBar = data.bars[1];
-      } else {
-        previousBar = data.bars[0];
-        latestBar = data.bars[0];
-      }
-      const change = latestBar.c - previousBar.c;
-      const changePercent = previousBar.c !== 0 ? (change / previousBar.c * 100).toFixed(2) : 'N/A';
+      const [prev, latest] = data.bars.length > 1
+        ? [data.bars[0], data.bars[1]]
+        : [data.bars[0], data.bars[0]];
+
+      const change = latest.c - prev.c;
+      const changePercent = prev.c !== 0
+        ? ((change / prev.c) * 100).toFixed(2)
+        : 'N/A';
 
       return {
         symbol,
-        price: latestBar.c,
+        price: latest.c,
         change,
         changePercent,
-        volume: latestBar.v,
-        latestTradingDay: latestBar.t,
-        previousClose: previousBar.c,
-        open: latestBar.o,
-        high: latestBar.h,
-        low: latestBar.l,
+        volume: latest.v,
+        latestTradingDay: latest.t,
+        previousClose: prev.c,
+        open: latest.o,
+        high: latest.h,
+        low: latest.l,
         source: 'bars',
         isAfterHours: false
       };
     }
 
-    // If no bar data, fallback to latest quote
-    const quoteResponse = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/quotes/latest`, {
-      params: {
-        feed: 'iex'
-      },
+    // Fallback to latest quote if no bars
+    const qr = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/quotes/latest`, {
+      params: { feed: 'iex' },
       headers: {
         'APCA-API-KEY-ID': process.env.ALPACA_API_KEY_ID,
         'APCA-API-SECRET-KEY': process.env.ALPACA_API_SECRET_KEY
       }
     });
 
-    const quoteData = quoteResponse.data;
-
+    const q = qr.data.quote;
     return {
       symbol,
-      price: quoteData.quote.ap, // ask price
+      price: q.ap,
       change: null,
       changePercent: null,
       volume: null,
-      latestTradingDay: quoteData.quote.t,
+      latestTradingDay: q.t,
       previousClose: null,
       open: null,
       high: null,
       low: null,
       source: 'quote',
-      isAfterHours: true // It's after market hours
+      isAfterHours: true
     };
-  } catch (error) {
-    console.error('Error in getStockQuote:', error.response?.data || error.message);
-    throw error;
+  } catch (err) {
+    console.error('Error in getStockQuote:', err.response?.data || err.message);
+    throw err;
   }
 }
 
-
-// GET endpoint for fetching a stock quote
-app.get('/api/stock-quote', async (req, res) => {
+// PROTECTED: get quote
+app.get('/api/stock-quote', requireAuth, async (req, res) => {
   const symbol = req.query.symbol;
   if (!symbol) {
     return res.status(400).json({ error: 'Stock symbol is required' });
@@ -112,40 +104,36 @@ app.get('/api/stock-quote', async (req, res) => {
   try {
     const quote = await getStockQuote(symbol);
     res.json(quote);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'Failed to fetch stock quote' });
   }
 });
 
-// POST endpoint for submitting an order to Alpaca
-app.post('/api/order', async (req, res) => {
+// PROTECTED: place order
+app.post('/api/order', requireAuth, async (req, res) => {
   const { symbol, qty, side } = req.body;
   if (!symbol || !qty || !side) {
     return res.status(400).json({ error: 'Missing order parameters' });
   }
-  const order = {
-    symbol,
-    qty,
-    side,
-    type: 'market',
-    time_in_force: 'day'
-  };
   try {
-    const alpacaResponse = await axios.post('https://paper-api.alpaca.markets/v2/orders', order, {
-      headers: {
-        'APCA-API-KEY-ID': process.env.ALPACA_API_KEY_ID,
-        'APCA-API-SECRET-KEY': process.env.ALPACA_API_SECRET_KEY,
+    const order = { symbol, qty, side, type: 'market', time_in_force: 'day' };
+    const alpaca = await axios.post(
+      'https://paper-api.alpaca.markets/v2/orders',
+      order,
+      {
+        headers: {
+          'APCA-API-KEY-ID': process.env.ALPACA_API_KEY_ID,
+          'APCA-API-SECRET-KEY': process.env.ALPACA_API_SECRET_KEY
+        }
       }
-    });
-    res.json(alpacaResponse.data);
-  } catch (error) {
-    console.error('Order submission error:', error.response?.data || error.message);
+    );
+    res.json(alpaca.data);
+  } catch (err) {
+    console.error('Order submission error:', err.response?.data || err.message);
     res.status(500).json({ error: 'Failed to submit order' });
   }
 });
 
-// Start the server on port 8038
+// Start server
 const PORT = process.env.PORT || 8038;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

@@ -1,84 +1,100 @@
+// client1/src/components/StockSearch.js
 import React, { useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 
-function StockSearch() {
-  const [symbol, setSymbol] = useState('');
-  const [quote, setQuote] = useState(null);
+export default function StockSearch() {
+  const [symbol, setSymbol]     = useState('');
+  const [quote, setQuote]       = useState(null);
   const [orderQty, setOrderQty] = useState('');
-  const [message, setMessage] = useState('');
+  const [message, setMessage]   = useState('');
+  const [error, setError]       = useState('');
 
-  // Fetch the stock quote from the server
-  const handleSearch = async (e) => {
+  const handleSearch = async e => {
     e.preventDefault();
+    setError(''); 
     setMessage('');
     try {
-      const res = await axios.get(`/api/stock-quote?symbol=${symbol}`);
+      const res = await api.get('/stock-quote', { params: { symbol } });
       setQuote(res.data);
-    } catch (error) {
-      setMessage('Error fetching stock quote.');
+    } catch (err) {
+      console.error('Fetch quote error:', err.response?.data || err.message);
+      setError('Error fetching stock quote.');
     }
   };
 
-  // Submit a buy or sell order to the server
-  const handleOrder = async (side) => {
+  const handleOrder = async side => {
+    if (!quote) return setError('Search a symbol first.');
     if (!orderQty || isNaN(orderQty) || orderQty <= 0) {
-      setMessage('Please enter a valid order quantity.');
-      return;
+      return setError('Enter a valid quantity.');
     }
+    setError('');
     try {
-      const orderData = {
+      await api.post('/order', {
         symbol: quote.symbol,
         qty: Number(orderQty),
-        side: side
-      };
-      const res = await axios.post('/api/order', orderData);
-      setMessage(`Order submitted: ${side} ${orderQty} shares of ${quote.symbol}.`);
-    } catch (error) {
-      setMessage('Error submitting order.');
+        side
+      });
+      setMessage(`${side.toUpperCase()} order placed!`);
+    } catch (err) {
+      console.error('Order error:', err.response?.data || err.message);
+      setError('Error submitting order.');
     }
   };
 
   return (
-    <div>
+    <div className="home-container">
       <h2>Stock Search</h2>
+
       <form onSubmit={handleSearch}>
         <input
           type="text"
-          placeholder="Enter stock symbol (e.g., AAPL)"
           value={symbol}
-          onChange={(e) => setSymbol(e.target.value.toUpperCase())}
+          onChange={e => setSymbol(e.target.value.toUpperCase())}
+          placeholder="Symbol (e.g. AAPL)"
+          required
         />
         <button type="submit">Search</button>
       </form>
 
-      {quote && (
-      <div>
-        <h3>{quote.symbol} Quote</h3>
-        {quote.isAfterHours ? (
-          <p style={{ color: 'orange', fontWeight: 'bold' }}>Market is closed, last open-market price below:</p>
-        ) : null}
-        <p>Price: ${quote.price.toFixed(2)}</p>
-        {quote.open && <p>Open: ${quote.open.toFixed(2)}</p>}
-        {quote.high && <p>High: ${quote.high.toFixed(2)}</p>}
-        {quote.low && <p>Low: ${quote.low.toFixed(2)}</p>}
-        {quote.volume && <p>Volume: {quote.volume.toLocaleString()}</p>}
-        <div style={{ marginTop: '1em' }}>
-          <h4>Place Order</h4>
-          <input
-            type="number"
-            placeholder="Order Quantity"
-            value={orderQty}
-            onChange={(e) => setOrderQty(e.target.value)}
-          />
-          <button className="order-button buy" onClick={() => handleOrder('buy')}>Buy</button>
-          <button className="order-button sell" onClick={() => handleOrder('sell')}>Sell</button>
-        </div>
-      </div>
-    )}
+      {error && <p style={{ color: 'red' }}>{error}</p>}
 
-    {message && <p>{message}</p>}
+      {quote && (
+        <div style={{ textAlign: 'left', marginTop: '1.5rem' }}>
+          <h3>{quote.symbol} Quote</h3>
+          <p>Price: ${quote.price.toFixed(2)}</p>
+          <p>Open: ${quote.open?.toFixed(2) ?? 'N/A'}</p>
+          <p>High: ${quote.high?.toFixed(2) ?? 'N/A'}</p>
+          <p>Low: ${quote.low?.toFixed(2) ?? 'N/A'}</p>
+          <p>Volume: {quote.volume?.toLocaleString() ?? 'N/A'}</p>
+
+          <h4 style={{ marginTop: '1rem' }}>Place Order</h4>
+          <div className="form-group" style={{ display: 'flex', gap: '0.5rem' }}>
+            <input
+              type="number"
+              placeholder="Qty"
+              value={orderQty}
+              onChange={e => setOrderQty(e.target.value)}
+              required
+            />
+            <button
+              type="button"
+              className="order-button buy"
+              onClick={() => handleOrder('buy')}
+            >
+              Buy
+            </button>
+            <button
+              type="button"
+              className="order-button sell"
+              onClick={() => handleOrder('sell')}
+            >
+              Sell
+            </button>
+          </div>
+        </div>
+      )}
+
+      {message && <p style={{ color: 'green' }}>{message}</p>}
     </div>
   );
 }
-
-export default StockSearch;
