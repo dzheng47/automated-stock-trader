@@ -16,23 +16,27 @@ Project Status section added
 
 ### User Story
 
-<< Corresponding User Stories completed in this sprint >>
+User Accounts
+Stock Trading
 
 ### Sprint Requirements Attempted
 
-<< The corresponding SRS requirement that the team completed in the last sprint >>
+Login Page  
+Signup Page  
+Automated stock trades  
 
 ### Completed Requirements
 
-<< The work that's been completed in this sprint >>
+Login Page  
+Signup Page  
 
 ### Incomplete Requirements
 
-<< The work that has not been completed in this sprint. Be VERY detailed and specific regarding what isn't working and what needs to be completed >>
+Automated stock trades
 
 ### The summary of the entire project
 
-<< A general overview of the entire project >>
+Automation still needs to be implemented but now we can signup and login
 
 ***
 
@@ -40,32 +44,38 @@ Project Status section added
 
 ## Requirements Flex
 
-<< # >>/5 requirement flexes remaining
+2/5 requirement flexes remaining
 
 ## Technical Debt
 
-<< Any requirements from the previous sprint that are using a technical flex >>
+Automated stock trades
 
 ### Requirement Target
 
-<< The corresponding SRS requirement that our team will be complete in next sprint >>
+No new requirements - just technical debt
 
 ### User Stories
 
-<< Corresponding User Stories >>
+Stock Trading
 
 ### Planning
 
-<< Our team's detailed plan to complete the sprint >>
+Add and store user margins  
+Implement a trading algorithm  
+Set end goals or stopping points  
 
 ### Action Items
 
-<< A list of things that need to happen in our for our team to complete the sprint >>
+Add and store user margins  
+Implement a trading algorithm  
+Set end goals or stopping points  
 
 ### Issues and Risks
 
-<< A list of potential obstacles that could keep us from completing the sprint and what's being done about them >>
+Big requirement so might encounter difficulties some sub-requirements
 
 ### Team Work Assignments
 
-<< A list of each team member and their works assignments for this sprint >>
+Add and store user margins  
+Implement a trading algorithm  
+Set end goals or stopping points  
