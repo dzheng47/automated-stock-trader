@@ -1,18 +1,14 @@
 // engine/tradeEngine.js
-import Alpaca from '@alpacahq/alpaca-trade-api';
+import axios from 'axios';
 import dotenv from 'dotenv';
 
 dotenv.config();
 
-// 1) Create the Alpaca client (default export)
-const alpaca = new Alpaca({
-  keyId:     process.env.ALPACA_API_KEY_ID,
-  secretKey: process.env.ALPACA_API_SECRET_KEY,
-  paper:     true,
-  rate_limit: true
-});
+const DATA_BASE = 'https://data.alpaca.markets/v2/stocks';
+const ORDER_BASE = 'https://paper-api.alpaca.markets/v2/orders';
+const KEY_ID = process.env.ALPACA_API_KEY_ID;
+const SECRET = process.env.ALPACA_API_SECRET_KEY;
 
-// 2) Read symbols & interval from .env
 const SYMBOLS = (process.env.SYMBOLS || '')
   .split(',')
   .map(s => s.trim().toUpperCase())
@@ -20,84 +16,73 @@ const SYMBOLS = (process.env.SYMBOLS || '')
 
 const INTERVAL_MS = (Number(process.env.INTERVAL) || 60) * 1000;
 
-// 3) Fetch the last two daily bars (or return empty on error)
-async function fetchLastTwoBars(symbol) {
+// 1) Fetch the last two 1-minute bars for a symbol
+async function fetchLastTwoMinBars(symbol) {
   try {
-    const timeframe = alpaca.newTimeframe(1, alpaca.timeframeUnit.Day);
-    const bars = [];
-
-    for await (const bar of alpaca.getBarsV2(
-      [symbol],
-      { timeframe, limit: 2 },
-      { adjustment: 'raw' }
-    )) {
-      if (bar.Symbol === symbol) bars.push(bar);
-    }
-
-    // Sort chronologically
-    bars.sort((a, b) => new Date(a.Timestamp) - new Date(b.Timestamp));
-    return bars;
+    const res = await axios.get(`${DATA_BASE}/${symbol}/bars`, {
+      params: { timeframe: '1Min', limit: 2, feed: 'iex' },
+      headers: {
+        'APCA-API-KEY-ID': KEY_ID,
+        'APCA-API-SECRET-KEY': SECRET
+      }
+    });
+    return Array.isArray(res.data.bars) ? res.data.bars : [];
   } catch (err) {
-    // Only log if it's a real HTTP error
-    if (err.response?.data) {
-      console.error(`fetchLastTwoBars(${symbol}) HTTP error:`, err.response.data);
-    }
-    return []; // signal “no data”
+    console.error(`fetchLastTwoMinBars(${symbol}) error:`, err.response?.data || err.message);
+    return [];
   }
 }
 
-// 4) Fallback: get the latest quote if bars are empty
-async function fetchLatestQuote(symbol) {
+// 2) Place a market order for 1 share
+async function placeOrder(symbol, side) {
   try {
-    const q = await alpaca.getLatestQuote(symbol);
-    const price = q.AskPrice || q.BidPrice || q.LastPrice;
-    return { timestamp: q.Timestamp, price };
+    await axios.post(ORDER_BASE, {
+      symbol,
+      qty: 1,
+      side,
+      type: 'market',
+      time_in_force: 'day'
+    }, {
+      headers: {
+        'APCA-API-KEY-ID': KEY_ID,
+        'APCA-API-SECRET-KEY': SECRET
+      }
+    });
+    console.log(`✅ Order placed: ${side.toUpperCase()} ${symbol}`);
   } catch (err) {
-    if (err.response?.data) {
-      console.error(`fetchLatestQuote(${symbol}) HTTP error:`, err.response.data);
-    }
-    return null;
+    console.error(`placeOrder(${symbol},${side}) error:`, err.response?.data || err.message);
   }
 }
 
-// 5) The core strategy loop
+// 3) Your strategy: compare two 1-min closes
 async function runStrategy() {
-  console.log(new Date().toISOString(), 'Running strategy…');
+  console.log(new Date().toISOString(), 'Running 1-min strategy…');
 
   for (const symbol of SYMBOLS) {
-    try {
-      const bars = await fetchLastTwoBars(symbol);
+    const bars = await fetchLastTwoMinBars(symbol);
 
-      if (bars.length >= 2) {
-        // We have two bars; compute change%
-        const [prev, latest] = bars;
-        const pct = ((latest.ClosePrice - prev.ClosePrice) / prev.ClosePrice) * 100;
+    if (bars.length < 2) {
+      console.log(`${symbol}: only ${bars.length} bar(s), skipping`);
+      continue;
+    }
 
-        if (pct <= -1) {
-          console.log(`→ BUY  ${symbol} @ ${latest.ClosePrice.toFixed(2)} (${pct.toFixed(2)}%)`);
-          await alpaca.createOrder({ symbol, qty: 1, side: 'buy', type: 'market', time_in_force: 'day' });
-        } else if (pct >= 1) {
-          console.log(`→ SELL ${symbol} @ ${latest.ClosePrice.toFixed(2)} (+${pct.toFixed(2)}%)`);
-          await alpaca.createOrder({ symbol, qty: 1, side: 'sell', type: 'market', time_in_force: 'day' });
-        } else {
-          console.log(`— ${symbol}: no action (${pct.toFixed(2)}%)`);
-        }
-      } else {
-        // No bars → try quote
-        const quote = await fetchLatestQuote(symbol);
-        if (quote) {
-          console.log(`— ${symbol}: only quote available @ ${quote.price.toFixed(2)}`);
-        } else {
-          console.log(`— ${symbol}: no data available, skipping`);
-        }
-      }
-    } catch (err) {
-      // Unexpected exceptions
-      console.error(`Unexpected error for ${symbol}:`, err.message || err);
+    const [prev, latest] = bars;
+    const prevClose = prev.c;
+    const latestClose = latest.c;
+    const pctChange = ((latestClose - prevClose) / prevClose) * 100;
+
+    if (latestClose > prevClose) {
+      console.log(`→ BUY  ${symbol} @ $${latestClose.toFixed(2)} (+${pctChange.toFixed(2)}%)`);
+      await placeOrder(symbol, 'buy');
+    } else if (latestClose < prevClose) {
+      console.log(`→ SELL ${symbol} @ $${latestClose.toFixed(2)} (${pctChange.toFixed(2)}%)`);
+      await placeOrder(symbol, 'sell');
+    } else {
+      console.log(`— ${symbol}: unchanged @ $${latestClose.toFixed(2)}`);
     }
   }
 }
 
-// 6) Start now and repeat on interval
+// 4) Kick off now, then every INTERVAL_MS
 runStrategy();
 setInterval(runStrategy, INTERVAL_MS);
