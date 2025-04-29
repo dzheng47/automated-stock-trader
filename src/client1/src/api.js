@@ -1,8 +1,12 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: process.env.REACT_APP_BACKEND_URL
+    ? `${process.env.REACT_APP_BACKEND_URL}/api`
+    : '/api',  // Fallback to local proxy
 });
+
+api.defaults.withCredentials = true; 
 
 // Request interceptor to add auth header
 api.interceptors.request.use(config => {
