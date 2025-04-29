@@ -6,8 +6,6 @@ const api = axios.create({
     : '/api',  // Fallback to local proxy
 });
 
-api.defaults.withCredentials = true; 
-
 // Request interceptor to add auth header
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('token');

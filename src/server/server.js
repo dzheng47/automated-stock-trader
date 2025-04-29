@@ -12,19 +12,8 @@ dotenv.config();
 
 const app = express();
 
-// CORS configuration
-const corsOptions = {
-  origin: ['http://localhost:3000', 'http://client:3000'], // Allow specific origins
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],  // Allow all necessary methods
-  allowedHeaders: ['Content-Type', 'Authorization'], // Allow specific headers
-  credentials: true, // Allow credentials (cookies, etc.)
-};
-
 // Use CORS middleware
-app.use(cors(corsOptions));
-
-// Handle preflight requests explicitly (needed when clients send non-simple requests)
-app.options('*', cors(corsOptions));  // This is the important part
+app.use(cors());
 
 app.use(express.json());
 

@@ -6,7 +6,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - REACT_APP_BACKEND_URL=http://server:8038
+      - REACT_APP_BACKEND_URL=http://localhost:8038
     depends_on:
       - server
 
