@@ -9,20 +9,15 @@
 
 ## Requirements complete
 
-- Signup Page
-- Login Page
+
+- Automated Buying and Selling
 
 ## Requirements incomplete
 
-- Automated Buying and Selling
 
 ## Requirement Flex Remaining
 
 2/5
-
-## Requirements Attempted in next Sprint
-
-- buying and selling
 
 # Milestone Status
 
