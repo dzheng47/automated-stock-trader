@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import supertest from 'supertest';
+import User from '../models/User.js';
 import server from '../server.js'; // your server that runs app.listen()
 import app from '../app.js';       // needed to access your route handlers directly
 
@@ -7,7 +8,7 @@ const request = supertest(app); // use app, not the server for route testing
 
 describe('Auth Routes', () => {
   afterAll(async () => {
-    await mongoose.connection.dropDatabase(); // clean up after test
+    await User.deleteOne({ username: 'jestuser' });
     await mongoose.connection.close();
     server.close();
   });
