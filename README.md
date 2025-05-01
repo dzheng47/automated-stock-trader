@@ -1,13 +1,13 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/vfKrPwQS)
-# << Project Title >>
+# Automatic Stock Trader
 ## CS 445 Final Project
-### << Semester, Year >>
+### Spring 2025
 
-### Team: << team name >>
-<< List Team Members >>
+### Team: Team 10
+Alex Carmona, Matthew Almanzar, Daniel Zheng
 
 ## Getting Started
-<<One paragraph of project description goes here>>
+Our project is an automated stock trader. The goal is to make stock trading easy for an inexperienced user. We achieve this by implementing a trading algorithm that trades for the user through their Alpaca trading account. Currently the app conducts trades using Alpaca paper trading accounts. Users need to signup and login before being able to use all functionalities of the app. The app features a stock seach function for getting stock quotes as well as the option to manually buy and sell stock.
 
 ### Roadmap
   <<
