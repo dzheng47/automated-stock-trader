@@ -61,7 +61,7 @@ Stock Trading
 
 We will first refactor the API code  
 Then we will connect a paper trading account  
-Then we will implement methods to buy/sell stock
+Then we will implement methods to buy/sell stock  
 
 ### Action Items
 
