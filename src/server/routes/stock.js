@@ -2,6 +2,7 @@
 import express from 'express';
 import axios from 'axios';
 import { requireAuth } from '../middleware/auth.js';
+import User from '../models/User.js';
 
 const router = express.Router();
 
@@ -103,6 +104,16 @@ router.post('/order', requireAuth, async (req, res) => {
         }
       }
     );
+    // 1) Update user’s holdings in MongoDB
+    const user = await User.findById(req.user.id);
+    const adjustment = side === 'buy' ? qty : -qty;
+    const existing = user.holdings.find(h => h.symbol === symbol);
+    if (existing) {
+      existing.qty += adjustment;
+    } else {
+      user.holdings.push({ symbol, qty: adjustment });
+    }
+    await user.save();
     res.json(alpaca.data);
   } catch (err) {
     console.error('Order submission error:', err.response?.data || err.message);
@@ -110,4 +121,5 @@ router.post('/order', requireAuth, async (req, res) => {
   }
 });
 
+export { getStockQuote };
 export default router;

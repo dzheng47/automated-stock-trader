@@ -12,6 +12,7 @@ import StockSearch from './components/StockSearch';
 import Signup from './pages/Signup';
 import Login from './pages/Login';
 import RequireAuth from './components/RequireAuth';
+import Dashboard from './pages/Dashboard';
 
 function App() {
   return (
@@ -27,6 +28,11 @@ function App() {
                 <StockSearch />
               </RequireAuth>
             }
+          />
+          
+          <Route
+            path="/dashboard"
+            element={<RequireAuth><Dashboard /></RequireAuth>}
           />
 
           {/* Public */}

@@ -17,6 +17,9 @@ export default function Navbar() {
 
       {token ? (
         <>
+          <Link to="/dashboard" style={{ marginRight: '1rem' }}>
+            Dashboard
+          </Link>
           <button
             onClick={handleLogout}
             style={{

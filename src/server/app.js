@@ -6,6 +6,7 @@ import cors from 'cors';
 
 import userRoutes from './routes/user.js';
 import stockRoutes from './routes/stock.js';
+import portfolioRoutes from './routes/portfolio.js';
 
 dotenv.config();
 
@@ -24,5 +25,6 @@ if (mongoose.connection.readyState === 0) {
 // Mount routes
 app.use('/api/users', userRoutes); // Handles signup/login
 app.use('/api', stockRoutes);      // Handles /stock-quote and /order
+app.use('/api',     portfolioRoutes);
 
 export default app;
