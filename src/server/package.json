@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "jest": "^29.7.0",
+    "nock": "^14.0.4",
     "supertest": "^7.1.0"
   }
 }
