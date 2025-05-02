@@ -57,14 +57,14 @@ Stock Price Tracker
 
 ### Planning
 
-Connect Stock API to our server
-Use our server to display stock data on a webpage
+Connect Stock API to our server  
+Use our server to display stock data on a webpage  
 
 ### Action Items
 
-Make sure we have a running server
-Make a webpage
-Display stock data on webpage
+Make sure we have a running server  
+Make a webpage  
+Display stock data on webpage  
 
 ### Issues and Risks
 
@@ -72,6 +72,6 @@ Connecting different pieces of code might be challenging
 
 ### Team Work Assignments
 
-Alex will connect the API to our server
-Matt will make sure an empty webpage
-Daniel and Matt will work on getting the webpage to display stock data
+Alex will connect the API to our server  
+Matt will make sure an empty webpage  
+Daniel and Matt will work on getting the webpage to display stock data  
