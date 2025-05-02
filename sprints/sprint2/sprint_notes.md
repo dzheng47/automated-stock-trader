@@ -70,6 +70,6 @@ Overextending scope or trouble with database setup
 
 ### Team Work Assignments
 
-Matt will figure out how to create a mongodb server
-Alex will connect the mongoDB database to our server
-Daniel will make the collection/document types  
+Matt will figure out how to create a mongodb server  
+Alex will connect the mongoDB database to our server  
+Daniel will make the collection/document types    
