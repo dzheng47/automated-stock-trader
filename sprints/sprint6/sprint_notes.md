@@ -60,15 +60,15 @@ Stock Trading
 
 ### Planning
 
-Add and store user margins  
-Implement a trading algorithm  
-Set end goals or stopping points  
+Create or add a stock trading algorithm  
+Server needs to be always on  
+Constant buy/sell through Alpaca  
 
 ### Action Items
 
-Add and store user margins  
-Implement a trading algorithm  
-Set end goals or stopping points  
+Determine what trading algorithm to use  
+Implement trading algorithm  
+Check to make sure trading algorithm works
 
 ### Issues and Risks
 
@@ -76,6 +76,6 @@ Big requirement so might encounter difficulties some sub-requirements
 
 ### Team Work Assignments
 
-Add and store user margins  
-Implement a trading algorithm  
-Set end goals or stopping points  
+Alex - Determine what trading algorithm to use  
+Matt - Implement trading algorithm  
+Daniel - Check to make sure trading algorithm works
