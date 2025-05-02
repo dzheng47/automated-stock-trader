@@ -12,10 +12,10 @@ Our project is an automated stock trader. The goal is to make stock trading easy
 ### Roadmap
   <<
 A list of features, function or non-functional, you would like to add in the future if you had time, i.e. Phase 2 stuff
-- [ ] Add Changelog
-- [ ] Add back to top links
-- [ ] Add Additional Templates w/ Examples
-- [ ] Add "components" document to easily copy & paste sections of the readme
+- [ ] Integrate AI features, such as stock recommendations and AI doing research for you
+- [ ] Add a dashboard containing all of your stocks, can choose which to display 
+- [ ] Display history of stock prices, ones you have invested in and also any you look up
+      
   >>
   
 ## SRS
