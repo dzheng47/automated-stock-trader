@@ -51,14 +51,19 @@ Add the following variables to both .env files (replace placeholders with actual
 npm install in client, engine, and server
 
 5. Run the application
-Using Docker: docker-compose up
-Without docker: cd server npm start, cd client npm start
+Using Docker: docker-compose up      
+Without docker: cd server npm start, cd client npm start      
+If using docker, open Docker Desktop before running command      
 
 6. Access the application
 Go to http://localhost:3000 on a browser to access frontend
 
 7. Verify setup
 Sign up for an account and log in and provide an api key for alpaca. You should now be able to trade!
+
+8. Closing the application
+Use Ctrl+C command in terminal to stop docker      
+Then run the following in terminal: docker compose down      
 
 ## Built With
 
