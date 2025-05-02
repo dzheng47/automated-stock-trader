@@ -24,7 +24,6 @@ Our project is an automated stock trader. The goal is to make stock trading easy
 * [Docker](https://www.docker.com/)
 * [Node.js](https://nodejs.org/en) - latest version
 * [MongoDB](https://www.mongodb.com/try/download/community) - latest version
-* <<any additional software. Be specific about versions.>>
 
 ### Installing
 
@@ -40,13 +39,14 @@ Install MongoDB (if not using Docker) from MongoDB Downloads.
 
 3. Set Up Environment Variables
 
-Create a .env file in the './src/server' and './src/engine' directories.
-Add the following variables to both .env files (replace placeholders with actual values):
-MONGO_URI=<your-mongodb-uri>
-JWT_SECRET=<your-jwt-secret>
-ALPACA_API_KEY=<your-alpaca-api-key>
-ALPACA_SECRET_KEY=<your-alpaca-secret-key>
-
+Create a .env file in the './src/server' and './src/engine' directories.      
+Add the following variables to both .env files (replace placeholders with actual values):      
+      
+      MONGO_URI=your-mongodb-uri
+      JWT_SECRET=your-jwt-secret      
+      ALPACA_API_KEY=your-alpaca-api-key      
+      ALPACA_SECRET_KEY=your-alpaca-secret-key
+      
 4. Install dependencies
 npm install in client, engine, and server
 
