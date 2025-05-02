@@ -59,13 +59,14 @@ Stock Trading
 
 ### Planning
 
-Complete signup and login pages
-Complete Automation
+Implement signup and login pages  
+Implement Automation  
 
 ### Action Items
 
-Complete signup and login pages
-Complete Automation
+Create signup page  
+Create login page  
+Create Automation  
 
 ### Issues and Risks
 
@@ -73,5 +74,6 @@ Might not finish automation as it is a big sprint goal
 
 ### Team Work Assignments
 
-Complete signup and login pages
-Complete Automation
+Matt - Create signup page  
+Alex - Create login page  
+Daniel - Create Automation  
