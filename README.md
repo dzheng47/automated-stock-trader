@@ -9,9 +9,8 @@ Alex Carmona, Matthew Almanzar, Daniel Zheng
 ## Getting Started
 Our project is an automated stock trader. The goal is to make stock trading easy for an inexperienced user. We achieve this by implementing a trading algorithm that trades for the user through their Alpaca trading account. Currently the app conducts trades using Alpaca paper trading accounts. Users need to signup and login before being able to use all functionalities of the app. The app features a stock seach function for getting stock quotes as well as the option to manually buy and sell stock.
 
-### Roadmap
-  <<
-A list of features, function or non-functional, you would like to add in the future if you had time, i.e. Phase 2 stuff
+### Roadmap - Phase 2 features
+
 - [ ] Integrate AI features, such as stock recommendations and AI doing research for you
 - [ ] Add a dashboard containing all of your stocks, can choose which to display 
 - [ ] Display history of stock prices, ones you have invested in and also any you look up
@@ -28,11 +27,7 @@ A list of features, function or non-functional, you would like to add in the fut
 * <<any additional software. Be specific about versions.>>
 
 ### Installing
-<<
- A step by step series of examples that tell you how to get a development env running
-Clearly outline each step and repeat until the environment is set up.
-End with an example of getting some output from the system, such as a menu or prompt
->>
+
 1. Clone the Repository
    ```bash
    git clone https://github.com/your-repo/portfolio-team10.git
@@ -45,29 +40,28 @@ Install MongoDB (if not using Docker) from MongoDB Downloads.
 
 3. Set Up Environment Variables
 
-Create a .env file in the root directory.
-Add the following variables (replace placeholders with actual values):
+Create a .env file in the './src/server' and './src/engine' directories.
+Add the following variables to both .env files (replace placeholders with actual values):
 MONGO_URI=<your-mongodb-uri>
 JWT_SECRET=<your-jwt-secret>
 ALPACA_API_KEY=<your-alpaca-api-key>
 ALPACA_SECRET_KEY=<your-alpaca-secret-key>
 
 4. Install dependencies
-npm install in client and server
+npm install in client, engine, and server
 
 5. Run the application
 Using Docker: docker-compose up
 Without docker: cd server npm start, cd client npm start
 
 6. Access the application
-Go to http://localhost:3000 to access frontend
+Go to http://localhost:3000 on a browser to access frontend
 
 7. Verify setup
 Sign up for an account and log in and provide an api key for alpaca. You should now be able to trade!
 
 ## Built With
- << list all frameworks and modules used here >>
-* [requests](https://docs.python-requests.org/en/latest/user/quickstart/#make-a-request) - request for humans
+
 Backend
 * Node.js - JavaScript Runtime
 * Express.js - Web framework for building APIs
@@ -79,6 +73,8 @@ Backend
 * @alpacahq/alpaca-trade-api: Alpaca trading API integration.
 * cors: Cross-Origin Resource Sharing middleware.
 * Jest: JavaScript testing framework.
+* nock: JS testing module for mock external API requests
+* supertest: JS testing module
 
 FrontEnd
 * React: JavaScript library for building user interfaces.
@@ -87,7 +83,27 @@ FrontEnd
 * @testing-library/react: Testing utilities for React.
 
 ## License
-<< Add a [license](https://choosealicense.com/) >>
+MIT License
+
+Copyright (c) 2025 Alex Carmona, Matthew Almanzar, Daniel Zheng
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ## Acknowledgments
 * Thank you Chatgpt for teaching us a majority of the tools we used in this project
