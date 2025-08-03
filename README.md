@@ -7,7 +7,18 @@
 Alex Carmona, Matthew Almanzar, Daniel Zheng
 
 ## Getting Started
-Our project is an automated stock trader. The goal is to make stock trading easy for an inexperienced user. We achieve this by implementing a trading algorithm that trades for the user through their Alpaca trading account. Currently the app conducts trades using Alpaca paper trading accounts. Users need to signup and login before being able to use all functionalities of the app. The app features a stock seach function for getting stock quotes as well as the option to manually buy and sell stock.
+Our project is an automated stock trader. The goal is to make stock trading easy for an inexperienced user. We achieve this by implementing a trading algorithm that trades for the user through their Alpaca trading account. Currently the app conducts trades using Alpaca paper trading accounts. Users need to signup and login before being able to use all functionalities of the app. The app features a stock search function for getting stock quotes as well as the option to manually buy and sell stock.
+
+## Features
+
+- User authentication with signup and login  
+- Real-time stock quote search functionality  
+- Manual buy and sell of stocks using Alpaca paper trading API  
+- Portfolio management with trade history tracking  
+- Responsive user interface built with React  
+- Backend RESTful API using Node.js, Express, and MongoDB  
+- Dockerized services for consistent local development environment  
+
 
 ### Roadmap - Phase 2 features
 
@@ -28,25 +39,49 @@ Our project is an automated stock trader. The goal is to make stock trading easy
 ### Installing
 
 1. Clone the Repository
-   ```bash
-   git clone https://github.com/your-repo/portfolio-team10.git
-   cd portfolio-team10
-2. Install Prerequisites
 
-Ensure you have Docker installed on your system.
-Install Node.js (version 16.x or higher) from Node.js Downloads.
-Install MongoDB (if not using Docker) from MongoDB Downloads.
+   ```bash
+   git clone https://github.com/dzheng47/automated-stock-trader.git
+   cd automated-stock-trader
+   ```
+
+2. Install Prerequisites
+   Ensure you have the following installed on your system:
+
+   * [Docker](https://www.docker.com/) (optional, for containerized setup)
+   * [Node.js](https://nodejs.org/en/) (version 16.x or higher)
+   * [MongoDB](https://www.mongodb.com/try/download/community) (if not using Docker)
 
 3. Set Up Environment Variables
+   Create a `.env` file in both `./src/server` and `./src/engine` directories.
+   Add the following variables to **both** `.env` files, replacing the placeholders with your actual credentials:
 
-Create a .env file in the './src/server' and './src/engine' directories.      
-Add the following variables to both .env files (replace placeholders with actual values):      
-      
-      MONGO_URI=your-mongodb-uri
-      JWT_SECRET=your-jwt-secret      
-      ALPACA_API_KEY=your-alpaca-api-key      
-      ALPACA_SECRET_KEY=your-alpaca-secret-key
-      
+   ```
+   MONGO_URI=your-mongodb-uri
+   JWT_SECRET=your-jwt-secret
+   ALPACA_API_KEY=your-alpaca-api-key
+   ALPACA_SECRET_KEY=your-alpaca-secret-key
+   ```
+
+4. Install Dependencies
+   Run `npm install` in each of the following directories:
+
+   * `client`
+   * `engine`
+   * `server`
+
+   Example:
+
+   ```bash
+   cd client
+   npm install
+
+   cd ../engine
+   npm install
+
+   cd ../server
+   npm install
+   ```      
 4. Install dependencies
 npm install in client, engine, and server
 
@@ -111,5 +146,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ## Acknowledgments
-* Thank you Chatgpt for teaching us a majority of the tools we used in this project
+Special thanks to Professor Moore for providing valuable guidance and acting as our project client, which helped shape the development and real-world applicability of this project.
 
+Thanks to AI-powered tools and online resources that supported our learning and development process.
